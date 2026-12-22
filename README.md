@@ -1,6 +1,8 @@
 # PDF Inspection 1000
 
-[English](#english) · [Deutsch](#deutsch) · [Dataset / Datensatz](https://huggingface.co/datasets/Dasta-GmbH/pdf-inspection-1000) · [Release](https://github.com/DASTA-GmbH/pdf-inspection-1000/releases/tag/v0.1.0)
+**Python distribution** · `dasta-pdf-inspection` for Python 3.10 or later. [Source files and examples](https://github.com/DASTA-GmbH/pdf-inspection-1000) · [Tested GitHub release](https://github.com/DASTA-GmbH/pdf-inspection-1000/releases/tag/v0.1.0). Run the repository commands below from a checkout.
+
+[English](https://github.com/DASTA-GmbH/pdf-inspection-1000#english) · [Deutsch](https://github.com/DASTA-GmbH/pdf-inspection-1000#deutsch) · [Dataset / Datensatz](https://huggingface.co/datasets/Dasta-GmbH/pdf-inspection-1000) · [Release](https://github.com/DASTA-GmbH/pdf-inspection-1000/releases/tag/v0.1.0)
 
 ## English
 
@@ -52,7 +54,7 @@ The two languages each cover stock, workshops, print orders, dispatch and archiv
 
 ### Method and limits
 
-The [design](src/dasta_pdf_inspection/design.py) determines expected flags before the [writer](src/dasta_pdf_inspection/render.py) serializes the PDFs. The [inspector](src/dasta_pdf_inspection/inspect.py) receives the file bytes without labels or filenames. It uses pypdf in strict mode and records the following evidence.
+The [design](https://github.com/DASTA-GmbH/pdf-inspection-1000/blob/main/src/dasta_pdf_inspection/design.py) determines expected flags before the [writer](https://github.com/DASTA-GmbH/pdf-inspection-1000/blob/main/src/dasta_pdf_inspection/render.py) serializes the PDFs. The [inspector](https://github.com/DASTA-GmbH/pdf-inspection-1000/blob/main/src/dasta_pdf_inspection/inspect.py) receives the file bytes without labels or filenames. It uses pypdf in strict mode and records the following evidence.
 
 | Flag | Reference rule |
 | --- | --- |
@@ -83,7 +85,7 @@ The scorer rejects missing and duplicate IDs. It counts true and false positives
 
 ## Deutsch
 
-**Kann ein Textauszug zeigen, welche Fassung eine Redaktion prüfen sollte?** Vergleichen Sie die Lagerberichte `PI-0211.pdf` und `PI-0499.pdf`. Die Statuszeile ist in der zweiten Datei um eine Graustufe heller. Der berechnete Kontrast sinkt von 4,5422 auf 4,4781. Beide Textauszüge enthalten denselben Satz. In `PI-0266.pdf` kommen eine Autorengruppe, eine Notiz und eine Textdatei hinzu. Die [Falltabelle](#try-the-matched-cases) enthält Einzelbeispiele und Kontrollen. [Zur Studie](https://www.dasta-gmbh.de/wissen/pdf-studie/).
+**Kann ein Textauszug zeigen, welche Fassung eine Redaktion prüfen sollte?** Vergleichen Sie die Lagerberichte `PI-0211.pdf` und `PI-0499.pdf`. Die Statuszeile ist in der zweiten Datei um eine Graustufe heller. Der berechnete Kontrast sinkt von 4,5422 auf 4,4781. Beide Textauszüge enthalten denselben Satz. In `PI-0266.pdf` kommen eine Autorengruppe, eine Notiz und eine Textdatei hinzu. Die [Falltabelle](https://github.com/DASTA-GmbH/pdf-inspection-1000#try-the-matched-cases) enthält Einzelbeispiele und Kontrollen. [Zur Studie](https://www.dasta-gmbh.de/wissen/pdf-studie/).
 
 ### Lokal ausführen
 
@@ -112,7 +114,7 @@ with ZipFile("daten/pdfs.zip") as archiv:
 
 Die 1.000 erfundenen Dokumente decken fünf Themen und zwei Sprachen mit je sechs Varianten ab. Die 60 Gruppen enthalten jeweils alle 16 Kombinationen aus ausgefülltem Autorfeld im Informationsverzeichnis, Textnotiz mit Inhalt, eingebetteter Textdatei und Textkontrast unter 4,5 auf Weiß. Weitere 40 Kontrollen nennen die Begriffe im Glossar und haben ein leeres oder nur mit Leerzeichen gefülltes Autorfeld. Insgesamt sind 100 Dateien ohne positives Merkmal.
 
-Die Vorgaben entstehen vor dem Schreiben der Dateien. Die Messung liest nur die PDF-Bytes. Für den Kontrast wertet sie die Füllfarbe der Texte aus und setzt Grau mit drei gleichen sRGB-Kanälen gleich. Die [Rechenregel](#method-and-limits) vergleicht den Quotienten vor dem Runden mit der Übungsgrenze. Nur die Statuszeile in 12 Punkt kann darunter liegen. Seitenzahlen beginnen bei 1. Bei unbekannten Operatoren oder Seiten ohne messbaren Text bleibt der Kontrast offen (`null`).
+Die Vorgaben entstehen vor dem Schreiben der Dateien. Die Messung liest nur die PDF-Bytes. Für den Kontrast wertet sie die Füllfarbe der Texte aus und setzt Grau mit drei gleichen sRGB-Kanälen gleich. Die [Rechenregel](https://github.com/DASTA-GmbH/pdf-inspection-1000#method-and-limits) vergleicht den Quotienten vor dem Runden mit der Übungsgrenze. Nur die Statuszeile in 12 Punkt kann darunter liegen. Seitenzahlen beginnen bei 1. Bei unbekannten Operatoren oder Seiten ohne messbaren Text bleibt der Kontrast offen (`null`).
 
 In allen 60 Gruppen lieferte die Textextraktion innerhalb der Gruppe für sämtliche Varianten denselben Seitentext. Die Statuszeile ließ sich in allen 1.000 Dateien auslesen. Je 240 von 480 Notizen und kontrastarmen Zeilen standen nur auf Seite 2. Die eigene Prüfung bestätigte alle 4.000 Sollwerte, pro Merkmal 480 positive und 520 negative Fälle. Erzeugung und Prüfung stammen von DASTA GmbH. Der Abgleich dieser Vorlagen lässt keine Rückschlüsse auf die Häufigkeit in echten Dokumenten oder die Güte eines Produkts zu.
 
@@ -120,8 +122,8 @@ Nutzen Sie das Werkzeug für die vertrauten Übungsdateien. Bei anderen Dokument
 
 ### Andere Programme vergleichen
 
-Geben Sie dem Programm nur die PDF-Dateien. Schreiben Sie je Fall eine Zeile wie im [JSON-Beispiel](#compare-another-tool) und rufen Sie `dasta-pdf-inspection score daten predictions.jsonl` auf. Für jedes Merkmal steht `true` für einen Fund, `false` für keinen Fund und `null` für eine offene Prüfung. Fehlende oder doppelte Kennungen führen zu einem Fehler. Die Auswertung zählt richtige und falsche Befunde sowie offene Prüfungen getrennt nach Sollwert. Nur vier richtige Antworten ergeben einen vollständig passenden Fall. Beim Aufteilen des Datensatzes sollten die Gruppen zusammenbleiben.
+Geben Sie dem Programm nur die PDF-Dateien. Schreiben Sie je Fall eine Zeile wie im [JSON-Beispiel](https://github.com/DASTA-GmbH/pdf-inspection-1000#compare-another-tool) und rufen Sie `dasta-pdf-inspection score daten predictions.jsonl` auf. Für jedes Merkmal steht `true` für einen Fund, `false` für keinen Fund und `null` für eine offene Prüfung. Fehlende oder doppelte Kennungen führen zu einem Fehler. Die Auswertung zählt richtige und falsche Befunde sowie offene Prüfungen getrennt nach Sollwert. Nur vier richtige Antworten ergeben einen vollständig passenden Fall. Beim Aufteilen des Datensatzes sollten die Gruppen zusammenbleiben.
 
 ## Licence · Lizenz
 
-© 2026 DASTA GmbH. Source code / Quellcode [Apache-2.0](LICENSE). Generated PDFs, case manifest and results / erzeugte PDFs, Fallliste und Ergebnisse [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit / Quellenangabe „DASTA GmbH, [PDF Inspection 1000, v0.1.0](https://huggingface.co/datasets/Dasta-GmbH/pdf-inspection-1000), 2026“. Indicate changes / Änderungen kennzeichnen.
+© 2026 DASTA GmbH. Source code / Quellcode [Apache-2.0](https://github.com/DASTA-GmbH/pdf-inspection-1000/blob/main/LICENSE). Generated PDFs, case manifest and results / erzeugte PDFs, Fallliste und Ergebnisse [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit / Quellenangabe „DASTA GmbH, [PDF Inspection 1000, v0.1.0](https://huggingface.co/datasets/Dasta-GmbH/pdf-inspection-1000), 2026“. Indicate changes / Änderungen kennzeichnen.
