@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dasta-pdf-inspection"
+version = "0.1.0"
+description = "Generate and inspect controlled PDF publication-review exercises."
+authors = [{name = "DASTA GmbH"}]
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["pypdf>=6.1,<8"]
+
+[project.urls]
+Source = "https://github.com/DASTA-GmbH/pdf-inspection-1000"
+Dataset = "https://huggingface.co/datasets/Dasta-GmbH/pdf-inspection-1000"
+Study = "https://www.dasta-gmbh.de/en/insights/pdf-study/"
+
+[project.scripts]
+dasta-pdf-inspection = "dasta_pdf_inspection.cli:main"
+
+[tool.setuptools.package-data]
+dasta_pdf_inspection = ["dataset_card.md"]
