@@ -52,6 +52,18 @@ Each row adds one feature to the same basic document. The last row is a separate
 
 The two languages each cover stock, workshops, print orders, dispatch and archives. Six variants per topic and language vary page count, text operators, colour operators, encoding and intensity. Each of the 60 groups has 16 combinations. The 40 extra controls mention all three document features in a glossary and contain an empty or whitespace-only author field. All content is fictional.
 
+### Can you still read the line under a black box?
+
+1. Extract the synthetic files `PI-0279.pdf` and `PI-0295.pdf`. Search page 2 of each for “awaiting approval”. Both contain the phrase. Only the second has an attachment.
+2. On a copy of `PI-0295.pdf`, draw a black rectangle over the status sentence with a drawing tool. Save as `overlay.pdf`. Reopen it and run the command below. If you can still extract the phrase, the box only hides it from view.
+3. Start again from the original `PI-0295.pdf` in the [browser redaction exercise](https://www.dasta-gmbh.de/en/insights/redact-pdf/). On page 2 try 8% left, 64% top, 48% width and 4% height. Check the coverage and both pages before saving. Reopen the image-only PDF, zoom in and check the attachment list. Expect no attachment or extractable text. An empty text result alone cannot show whether every letter is covered.
+
+```sh
+python -c "from pypdf import PdfReader; print(PdfReader('overlay.pdf').pages[1].extract_text())"
+```
+
+This extra exercise falls outside the four benchmark flags.
+
 ### Method and limits
 
 The [design](https://github.com/DASTA-GmbH/pdf-inspection-1000/blob/main/src/dasta_pdf_inspection/design.py) determines expected flags before the [writer](https://github.com/DASTA-GmbH/pdf-inspection-1000/blob/main/src/dasta_pdf_inspection/render.py) serializes the PDFs. The [inspector](https://github.com/DASTA-GmbH/pdf-inspection-1000/blob/main/src/dasta_pdf_inspection/inspect.py) receives the file bytes without labels or filenames. It uses pypdf in strict mode and records the following evidence.
@@ -109,6 +121,18 @@ with ZipFile("daten/pdfs.zip") as archiv:
         bericht = inspect_pdf(archiv.read(name))
         print(name, bericht["observed"], bericht["min_ratio"])
 ```
+
+### Was steht unter dem schwarzen Rechteck?
+
+1. Entpacken Sie die fiktiven englischen Berichte `PI-0279.pdf` und `PI-0295.pdf`. Suchen Sie auf Seite 2 jeweils nach „awaiting approval“. Beide enthalten den Ausdruck. Nur der zweite hat einen Anhang.
+2. Zeichnen Sie in einer Kopie von `PI-0295.pdf` ein schwarzes Rechteck über den Statussatz. Speichern Sie die Datei als `overlay.pdf` und öffnen Sie sie erneut. Gibt der Befehl unten den Satz noch aus, verdeckt das Rechteck ihn nur optisch.
+3. Öffnen Sie das Original `PI-0295.pdf` in der [Übung zum Schwärzen im Browser](https://www.dasta-gmbh.de/wissen/pdf-schwaerzen/). Probieren Sie auf Seite 2 die Werte 8 % von links, 64 % von oben, 48 % Breite und 4 % Höhe aus. Prüfen Sie die Abdeckung und beide Seiten vor dem Speichern. Öffnen Sie die Bildkopie erneut, vergrößern Sie die Stelle und prüfen Sie die Anhangsliste. Erwarten Sie weder Anhang noch auslesbaren Text. Auch bei leerem Textauszug können Buchstaben im Bild sichtbar sein.
+
+```sh
+python -c "from pypdf import PdfReader; print(PdfReader('overlay.pdf').pages[1].extract_text())"
+```
+
+Diese Zusatzübung gehört nicht zu den vier Messmerkmalen.
 
 ### Was die Übung misst
 
